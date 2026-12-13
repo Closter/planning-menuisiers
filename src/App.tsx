@@ -65,7 +65,7 @@ function Coquille() {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Coquille />
       </BrowserRouter>
     </AuthProvider>

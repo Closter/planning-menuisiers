@@ -1,0 +1,49 @@
+# Construit l'appli et la publie sur GitHub Pages à chaque push sur main.
+name: Déploiement GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BASE_PATH: /${{ github.event.repository.name }}/
+      # Clés publiques Supabase (faites pour le navigateur ; la sécurité repose sur les droits en base)
+      VITE_SUPABASE_URL: https://bhmtczuqxnkcnnmxlkcx.supabase.co
+      VITE_SUPABASE_ANON_KEY: sb_publishable_9mrVoA_zi9ZgTaeui237Wg_ByImvpEU
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      # GitHub Pages ne connaît pas les routes de l'appli : 404.html renvoie vers l'appli
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -22,13 +22,13 @@ export default function Login() {
         const { data, error } = await supabase.auth.signUp({
           email,
           password: mdp,
-          options: { emailRedirectTo: window.location.origin },
+          options: { emailRedirectTo: window.location.origin + import.meta.env.BASE_URL },
         })
         if (error) throw error
         if (!data.session) setMessage('Compte créé. Validez le lien reçu par e-mail, puis connectez-vous.')
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin,
+          redirectTo: window.location.origin + import.meta.env.BASE_URL,
         })
         if (error) throw error
         setMessage('E-mail de réinitialisation envoyé.')

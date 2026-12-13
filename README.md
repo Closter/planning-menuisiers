@@ -14,7 +14,16 @@ Technique : React + TypeScript (Vite), Supabase (PostgreSQL, comptes, droits par
 - Les poseurs peuvent être nommés plus tard : une intervention incomplète reste sur la ligne « À affecter ».
 - Ligne « Poseurs libres » : disponibles (actifs, non absents) moins demandés. Rouge si négatif.
 
-## Mise en ligne (≈ 15 min)
+## Test rapide sur GitHub Pages
+
+Le workflow `.github/workflows/pages.yml` construit et publie l'appli à chaque push sur `main`.
+Adresse : `https://closter.github.io/planning-menuisiers/`
+
+1. Dépôt GitHub → *Settings → Pages* → *Source* : **GitHub Actions**.
+2. Onglet *Actions* → « Déploiement GitHub Pages » → *Run workflow* (ou attendre le prochain push).
+3. Supabase → *Authentication → URL Configuration* : *Site URL* = `https://closter.github.io/planning-menuisiers/`, *Redirect URLs* += `https://closter.github.io/planning-menuisiers/**`.
+
+## Mise en ligne sur Vercel (≈ 15 min)
 
 La base Supabase est **déjà créée et configurée** (projet `planning-menuiserie`, région Paris).
 
